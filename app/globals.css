@@ -1,0 +1,331 @@
+@import "tailwindcss";
+
+/* =========================================================
+   1. BRAND TOKENS (single source of truth)
+   --font-dm-sans / --font-dm-serif  : customer site (next/font in root layout)
+   --font-sans / --font-serif        : purana naam (agar kisi layout mein yehi set hai)
+   Dono mein se jo bhi mile, use ho jayega.
+   ========================================================= */
+:root {
+  --burgundy: #7a1f2b;
+  --burgundy-dark: #5a141f;
+  --orange: #f28c28;
+  --orange-dark: #d97a1b;
+  --golden: #e9b44c;
+  --beige: #fffbef;
+  --white: #ffffff;
+  --text: #292524;
+  --muted: #7a716b;
+  --line: #ecdfc8;
+ --display: "Baloo 2", sans-serif;
+--body: "Poppins", sans-serif;
+}
+
+/* =========================================================
+   2. TOKENS AS TAILWIND CLASSES
+   bg-burgundy, text-golden, border-line, font-display, animate-rise ...
+   ========================================================= */
+@theme inline {
+  --color-burgundy: var(--burgundy);
+  --color-burgundy-dark: var(--burgundy-dark);
+  --color-orange: var(--orange);
+  --color-orange-dark: var(--orange-dark);
+  --color-golden: var(--golden);
+  --color-beige: var(--beige);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --font-display: var(--display);
+  --font-body: var(--body);
+}
+
+@theme {
+  --animate-fade: fade 0.25s ease-out both;
+  --animate-rise: rise 0.35s ease-out both;
+  --animate-scan: scan-line 2s ease-in-out infinite;
+}
+
+/* =========================================================
+   3. BASE STYLES (@layer base: Tailwind classes inhein override kar sakti hain)
+   Margin/padding/box-sizing reset Tailwind preflight karta hai.
+   ========================================================= */
+@layer base {
+  * {
+    scrollbar-width: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+  }
+  body {
+    background: var(--beige);
+    color: var(--text);
+    font-family: var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  a {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--golden);
+    outline-offset: 2px;
+  }
+
+  /* OPTIONAL: customer site ke mobile bottom-nav ke liye body padding.
+     Agar customer layout mein pehle se pb-[86px] md:pb-0 hai to ye mat kholo.
+  body { padding-bottom: 86px; }
+  @media (min-width: 768px) { body { padding-bottom: 0; } }
+  */
+}
+
+/* =========================================================
+   4. SHARED PIECES (buttons, prices) - sab pages
+   ========================================================= */
+@layer components {
+  .btn {
+    @apply inline-block rounded-full bg-burgundy px-5 py-[13px] text-center font-semibold text-white transition-colors hover:bg-burgundy-dark disabled:cursor-wait disabled:opacity-70;
+  }
+  .btn-orange {
+    @apply bg-orange hover:bg-orange-dark;
+  }
+  .old {
+    @apply block text-[0.8rem] text-muted line-through;
+  }
+  .price {
+    @apply font-display text-[1.7rem] text-burgundy-dark;
+  }
+}
+
+/* =========================================================
+   5. SHARED ACROSS THE ADMIN PAGES
+   ========================================================= */
+@layer components {
+  .btn-sm {
+    padding: 8px 16px;
+    font-size: 0.8rem;
+  }
+  .ghost-btn {
+    @apply inline-block rounded-full border border-burgundy px-4 py-2 text-[0.8rem] font-semibold text-burgundy transition-colors duration-200 hover:bg-burgundy hover:text-white;
+  }
+  .text-btn {
+    @apply text-[0.85rem] font-semibold text-burgundy underline;
+  }
+  .avatar {
+    @apply grid size-10 flex-none place-items-center rounded-xl border border-line bg-beige font-display text-[1.2rem] text-burgundy;
+  }
+  .plist {
+    @apply list-none;
+  }
+  .plist li {
+    @apply flex flex-wrap items-center gap-x-3 gap-y-2.5 border-t border-line py-3 first:border-t-0 first:pt-0 last:pb-0;
+  }
+  .pl-main {
+    @apply min-w-0 flex-[1_1_130px];
+  }
+  .pl-main strong {
+    @apply block truncate text-[0.92rem] font-semibold;
+  }
+  .pl-main small {
+    @apply text-[0.76rem] text-muted;
+  }
+  .pl-end {
+    @apply grid justify-items-end gap-1;
+  }
+  .pl-amount {
+    @apply font-display text-[1.15rem] whitespace-nowrap text-burgundy-dark;
+  }
+  .pl-amount.warn {
+    @apply text-orange;
+  }
+}
+
+/* =========================================================
+   6. SELLER PANEL (seller layout: <div className="seller-shell ...">)
+   ========================================================= */
+@layer components {
+  .seller-shell {
+    /* theme variables */
+    --seller-primary: #7a1f2b;
+    --seller-primary-dark: #5e1520;
+    --seller-orange: #f28c28;
+    --seller-gold: #e9b44c;
+    --seller-bg: #fff8ef;
+    --seller-white: #fff;
+    --seller-text: #292524;
+    --seller-muted: #8a7f78;
+    --seller-line: #f0e6d9;
+    --seller-soft: #f7e9dc;
+    --seller-green: #3a9d70;
+    --seller-shadow: 0 6px 20px rgba(122, 31, 43, 0.07);
+
+    /* base look */
+    min-height: 100dvh;
+    overflow-x: clip;
+    background: var(--seller-bg);
+    color: var(--seller-text);
+font-family: var(--body);  }
+
+  /* keyboard focus (a aur button) */
+  .seller-shell a:focus-visible,
+  .seller-shell button:focus-visible {
+    outline: 2px solid var(--seller-orange);
+    outline-offset: 2px;
+  }
+
+  /* desktop: sidebar + body */
+  @media (min-width: 1024px) {
+    .seller-shell {
+      display: grid;
+      height: 100vh;
+      grid-template-columns: 260px 1fr;
+      overflow: hidden;
+    }
+  }
+
+  /* avatar aur status dot (seller pages) */
+  .seller-avatar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #f6dcd8;
+    color: var(--seller-primary);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    overflow: hidden;
+  }
+  .seller-dot {
+    display: inline-block;
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--seller-green);
+  }
+  .seller-dot.off {
+    background: #c9bfb6;
+  }
+}
+
+/* =========================================================
+   7. ANIMATIONS (animate-fade / animate-rise / animate-scan ke liye)
+   ========================================================= */
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+@keyframes scan-line {
+  0%,
+  100% {
+    top: 8%;
+  }
+  50% {
+    top: 90%;
+  }
+}
+/* Home / customer components ke animations (HeroSlider, DealCard, BottomNav, PromoBanner...)
+   `rise-in` = home page wala rise (opacity + 14px). Purana `rise` (24px) waise hi hai. */
+@keyframes kenburns {
+  from {
+    transform: scale(1) translate(0, 0);
+  }
+  to {
+    transform: scale(1.14) translate(-2%, -2%);
+  }
+}
+@keyframes drift {
+  from {
+    transform: scale(1.08) translateX(0);
+  }
+  to {
+    transform: scale(1.08) translateX(-3%);
+  }
+}
+@keyframes shine {
+  0% {
+    left: -60%;
+  }
+  55%,
+  100% {
+    left: 140%;
+  }
+}
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* CUSTOM FONTS */
+
+@font-face {
+  font-family: "Baloo 2";
+  src: url("../app/src/fonts/Baloo2-Regular.ttf") format("truetype");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Baloo 2";
+  src: url("../app/src/fonts/Baloo2-Medium.ttf") format("truetype");
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Baloo 2";
+  src: url("../app/src/fonts/Baloo2-Bold.ttf") format("truetype");
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("../app/src/fonts/Poppins-Regular.ttf") format("truetype");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("../app/src/fonts/Poppins-Medium.ttf") format("truetype");
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("../app/src/fonts/Poppins-Bold.ttf") format("truetype");
+  font-weight: 700;
+}
